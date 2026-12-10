@@ -1057,3 +1057,22 @@ return file.getPublicUrl();  # or generate signed URL for private
 String url = storage.sign("pi-web-access-user-files", userId + "/doc.pdf", Duration.ofMinutes(15));
 // → https://bucket.s3.amazonaws.com/user-42/doc.pdf?X-Amz-Signature=...
 ```
+
+
+## Migrations
+
+Migrating to pi-web-access from other tools? Here are some guides:
+
+### From Tool A
+| Step | Command | Time |
+|------|---------|------|
+| 1. Export | `tool-a export --format=json` | ~1 min |
+| 2. Transform | `pi-web-access-cli import --mapping=tool-a.json` | ~30s |
+| 3. Validate | `pi-web-access-cli verify` | ~30s |
+| 4. Switch | Update DNS / config | ~5 min |
+
+### From Tool B
+Export → CSV → `pi-web-access-cli import --format=csv`
+
+### Need help?
+Open a GitHub Issue with `migration` label — we'll help you.
